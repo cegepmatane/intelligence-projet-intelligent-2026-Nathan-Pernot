@@ -4,46 +4,64 @@
 
 ### Nom du projet
 
-**GymVision : reconnaître l'exercice de musculation sur une photo**
+**Siège Évolutif : un tower defense où les attaquants évoluent contre vos défenses** *(titre provisoire)*
 
 ### Résumer le projet
 
-Dans une salle d'entraînement, une même personne enchaîne plusieurs exercices, et les applications de suivi (comme celle que je développe à côté, GymApp) demandent de tout noter à la main. Mon projet est de classer automatiquement une photo (ou une image de vidéo) selon l'exercice qui est fait : squat, soulevé de terre, développé couché, traction, pompe ou curl biceps. C'est une **classification d'images en 6 classes** avec un **réseau neuronal convolutif (CNN)**, dans la continuité du labo Chihuahua ou Muffin, mais avec plus de classes, plus de données et des exercices qui se ressemblent (le soulevé de terre et le squat partent tous les deux d'une position accroupie avec une barre).
+Je fais de zéro, dans Unity en C#, un tower defense 2D vu de dessus. Le joueur place des tours le long des chemins pour empêcher des vagues d'attaquants d'atteindre sa base. Dans un tower defense classique, les vagues sont écrites à l'avance et le joueur finit par trouver une stratégie qui marche à tous les coups. Ici, **chaque vague est une génération d'un algorithme génétique** : chaque attaquant a un génome (comment il répartit un budget entre vie, vitesse, armure et résistance, et quel chemin il prend), et ceux qui sont allés le plus loin dans les défenses du joueur se reproduisent pour former la vague suivante. Si le joueur ne construit que des tours rapides contre les unités fragiles, les attaquants évoluent vers l'armure ; s'il bloque un seul chemin, ils apprennent à passer par l'autre.
 
-Je vais comparer deux réseaux : un **CNN construit de zéro** en Keras (comme dans les labos) et un **CNN pré-entraîné** (MobileNetV2, transfert d'apprentissage), pour voir ce que le pré-entraînement apporte sur un jeu de quelques milliers d'images. Pour le test final, je vais prendre mes propres photos et vidéos à la salle, que le réseau n'aura jamais vues, et mesurer la sensibilité, la spécificité et la matrice de confusion par exercice. Si le temps le permet, une 2e étape ajoutera des classes plus difficiles (soulevé de terre roumain, développé incliné), comme les jeux à difficulté croissante du projet ReCAPP.
+Le projet suit la voie **algorithme évolutif** de l'énoncé, avec un **univers de zéro** : je versionne le jeu depuis le premier commit et je priorise ce qui compte pour l'évolution (chemins, tours, attaquants, mesures), pas l'apparence. Il y aura deux modes : le **jeu**, où l'évolution se fait contre le joueur, une génération par vague ; et l'**entraînement accéléré**, où le jeu tourne seul (temps accéléré, défenses fixes préparées à l'avance) pour produire des centaines de générations et tracer la fitness, ce qui servira pour la fiche Test. C'est aussi mon projet pour apprendre le C#.
 
 ### Illustrer le projet
 
-![Pipeline prévu de GymVision](../images/gymvision-pipeline.png)
+![Boucle prévue de Siège Évolutif](../images/siege-evolutif-boucle.png)
 
 ---
 
 *Section technique : mes intentions, qui peuvent changer.*
 
-## DONNÉES
+## DONNÉES (univers de simulation)
 
 ### Source des données
 
-- **Jeu principal** : Kaggle *Workout/Exercise Images* (Hasyim Abdillah), licence CC BY-NC-SA 4.0 (usage non commercial, ce qui convient à un projet scolaire), 867 Mo : https://www.kaggle.com/datasets/hasyimabdillah/workoutexercises-images
-  - 22 exercices, 500 à 900 images JPEG par exercice, en partie filmées par l'auteur, en partie tirées de YouTube et Google Images.
-  - Je garde **6 classes** avec un script : `squat`, `deadlift`, `bench press`, `pull up`, `push up`, `barbell biceps curl`, soit environ 3 500 à 4 000 images avant augmentation.
-- **Jeu vidéo associé** (même auteur) : https://www.kaggle.com/datasets/hasyimabdillah/workoutfitness-video. Il me servira à séparer entraînement / validation **par vidéo** : les images d'une même vidéo se ressemblent presque toutes, et les mettre des deux côtés gonflerait l'exactitude (le défaut que j'ai relevé dans le projet DebuggerCafe).
-- **Mes propres échantillons** : des photos et de courtes vidéos prises à ma salle (moi et des amis qui acceptent), pour le jeu de test final seulement. Elles ne servent pas à l'entraînement : c'est la vraie mesure de généralisation.
-- **Source de secours** : le miroir Hugging Face du même jeu (https://huggingface.co/datasets/averrous/workout), téléchargeable sans compte Kaggle.
+Pas de banque de données : les données sont produites par le jeu, à chaque vague.
 
-### Préparation
+- **Ce qui est aléatoire** :
+  - la population de départ (gènes tirés au hasard dans leurs bornes) ;
+  - la sélection par tournoi (choix des individus qui s'affrontent) ;
+  - le croisement (gène pris du parent A ou B) et la mutation (bruit ajouté à un gène) ;
+  - un peu de variation dans le jeu (ordre d'apparition des attaquants, petite variation des dégâts).
+- **Fonction aléatoire** : `UnityEngine.Random` (`Random.value`, `Random.Range`), un générateur **pseudo-aléatoire** (Xorshift128). Je fixe la graine avec `Random.InitState(graine)` pour pouvoir **refaire un entraînement à l'identique** et comparer des réglages. Pour la mutation gaussienne, je calcule le bruit avec la méthode de Box-Muller à partir de deux `Random.value`.
+- **Éléments de l'univers qui guident l'évolution** (la pression de sélection) :
+  - les **tours** : 3 types qui contrent chacun un profil (voir tableau) ;
+  - les **chemins** : 2 ou 3 routes vers la base, de longueurs différentes ;
+  - l'**or** du joueur : il ne peut pas tout construire, donc il laisse des faiblesses à exploiter.
 
-| Étape | Format informatique | Format mathématique | Outil |
+| Tour | Effet | Forte contre | Faible contre |
 |---|---|---|---|
-| Image d'origine | JPEG RGB, 480 × 360 (images de vidéo) ou taille variable (Web) | tableau 360 × 480 × 3, `uint8` 0 à 255 | `PIL.Image.open` |
-| Sélection | 6 dossiers `<classe>/` | étiquette = indice du dossier (0 à 5) | script Python (`shutil`, `pathlib`) |
-| Redimensionnement | 128 × 128 (CNN de zéro) ou 160 × 160 (MobileNetV2) | `(128, 128, 3)` | `tf.keras.utils.image_dataset_from_directory` |
-| Normalisation | `float32` | ÷ 255 → [0, 1] (CNN de zéro) ; `preprocess_input` → [−1, 1] (MobileNetV2) | `layers.Rescaling`, `mobilenet_v2.preprocess_input` |
-| Lot | `tf.data.Dataset` | `(32, 128, 128, 3)` et étiquettes `(32,)` | `.batch(32).prefetch()` |
+| Arbalète | tir rapide, petits dégâts | attaquants rapides et fragiles | armure (les dégâts sont réduits) |
+| Canon | tir lent, gros dégâts de zone | attaquants groupés, armure | attaquants rapides et espacés |
+| Givre | ralentit, peu de dégâts | vitesse | résistance (le ralentissement est réduit) |
 
-**Augmentation des données** (ensemble d'entraînement seulement) : retournement horizontal (un squat vu de gauche ou de droite reste un squat), petite rotation (±10°), zoom (±15 %), luminosité et contraste (les salles sont souvent mal éclairées). **Pas** de retournement vertical : une personne à l'envers n'existe pas dans les vraies données. Objectif : au moins 1 000 images par classe après augmentation, donc 6 000 images et plus, générées par script et sauvegardées sur disque pour pouvoir les montrer.
+- **Critique de la pression de sélection** : si une tour est trop forte, tous les attaquants convergeront vers le même profil et le jeu deviendra répétitif ; si le joueur change souvent de stratégie, la fitness change d'une vague à l'autre (cible mobile). Le budget fixe empêche le « tout au maximum » et force des compromis.
 
-**Annotations** : pas de boîtes ni de points, l'étiquette est le nom du dossier. Un fichier `etiquettes.csv` (chemin de l'image, classe, vidéo d'origine) servira à faire la séparation par vidéo.
+### Préparation (univers)
+
+**Format informatique et structures de données** :
+
+- `Genome` : classe C# sérialisable, `float[] budget` (4 gènes) + `int route`.
+- `Attaquant` : `MonoBehaviour` sur un préfabriqué 2D, qui lit son génome au départ (vie, vitesse, armure, résistance) et suit une liste de points de passage (`Transform[]`) de sa route.
+- `Population` : `List<Genome>` ; `Evolution` : sélection, croisement, mutation ; `GestionnaireDeVagues` : fait apparaître les attaquants et attend la fin de la vague.
+- Réglages des tours et des attaquants dans des `ScriptableObject` (fichiers `.asset`) pour équilibrer sans toucher au code.
+- **Résultats** : un fichier `.csv` par entraînement (génération, fitness max, moyenne, min, gènes moyens), lisible dans un tableur.
+
+**Format mathématique (encodage du génome)** :
+
+- 4 gènes réels **g = (g_vie, g_vitesse, g_armure, g_résistance)**, normalisés pour que leur somme fasse 1 : c'est la part du budget mise dans chaque caractéristique. Exemple : (0,10 ; 0,55 ; 0,05 ; 0,30) = un attaquant rapide, fragile et résistant au givre.
+- Conversion en caractéristiques de jeu : `vie = 40 + 160 × g_vie`, `vitesse = 1 + 3 × g_vitesse`, `armure = 60 % × g_armure`, `résistance = 70 % × g_résistance`.
+- 1 gène entier **route ∈ {0, 1, 2}**.
+
+**Interactions entre l'univers et les attaquants** : déplacement le long des points de passage (`Vector2.MoveTowards`) ; détection des attaquants à portée de chaque tour avec `Physics2D.OverlapCircleAll` ; dégâts réduits par l'armure ; ralentissement réduit par la résistance ; collision avec la base (`OnTriggerEnter2D`).
 
 ## ALGORITHME INTELLIGENT
 
@@ -51,58 +69,71 @@ Je vais comparer deux réseaux : un **CNN construit de zéro** en Keras (comme d
 
 **Langages, librairies et run-time utilisés**
 
-- **Entraînement** : Python 3, TensorFlow 2 / Keras 3, dans **Google Colab avec GPU T4** (mon portable n'a pas de GPU NVIDIA). Notebook public, lié dans le README.
-- **Préparation** : NumPy, PIL, OpenCV (extraire les images des vidéos), `tf.keras.layers.Random*` pour l'augmentation.
-- **Mesures et graphiques** : Matplotlib (courbes de perte et d'exactitude, cartes d'activation), scikit-learn (`confusion_matrix`, `classification_report` pour la sensibilité et la spécificité).
-- **Utilisation (démo)** : Python avec Gradio dans Colab (envoyer une photo ou utiliser la webcam), OpenCV pour écrire la classe prédite sur une vidéo.
-- **Versionnage** : GitHub (code, scripts de préparation, modèles `.keras` sauvegardés, fiches).
+- **Langage** : C# pour tout (jeu, algorithme génétique, mesures). Pas de Python.
+- **Moteur** : Unity 6.3 LTS, projet 2D (URP 2D), Tilemap pour la carte.
+- **Librairies** : seulement celles d'Unity et de .NET (`UnityEngine`, `System.Collections.Generic`, `System.IO` pour le CSV, `System.Linq` pour trier). L'algorithme génétique est **codé à la main**, sans librairie d'IA.
+- **Run-time** : mon portable (Linux, Fedora), dans l'éditeur Unity. L'entraînement accéléré utilise `Time.timeScale` (×10 à ×20) sans le joueur ; la version jouable est compilée pour Linux et Windows.
+- **Versionnage** : GitHub dès le début, avec le `.gitignore` Unity.
 
 **Algorithme utilisé et type**
 
-- **Réseau neuronal convolutif (CNN)**, apprentissage supervisé, classification multiclasse (6 classes, softmax).
-- Rétropropagation du gradient avec l'optimiseur **Adam**, perte **entropie croisée catégorielle** (`sparse_categorical_crossentropy`).
-- **Deux versions comparées** : (A) CNN construit de zéro ; (B) transfert d'apprentissage avec MobileNetV2 pré-entraîné sur ImageNet.
+- **Algorithme génétique** à codage réel (budget) + un gène entier (route), une génération = une vague.
+- **Sélection par tournoi** (k = 3) avec **élitisme** (les 2 meilleurs passent tels quels).
+- **Croisement uniforme** : chaque gène vient du parent A ou du parent B, puis le budget est renormalisé.
+- **Mutation gaussienne** : bruit ajouté à certains gènes, puis renormalisation ; la route change parfois au hasard.
+- Pas de réseau de neurones dans la première version. Piste plus tard : un 2e algorithme génétique qui fait évoluer un **défenseur automatique** (placement des tours) pour entraîner les deux camps l'un contre l'autre (coévolution).
 
 ### Structure et paramètres
 
-**Modèle A : CNN de zéro (entrée 128 × 128 × 3)**
+**Fitness d'un attaquant** (à maximiser) :
 
-```python
-modele_a = models.Sequential([
-    layers.Input(shape=(128, 128, 3)),
-    layers.Rescaling(1 / 255),
-    layers.Conv2D(32, (3, 3), activation="relu"),  layers.MaxPooling2D((2, 2)),
-    layers.Conv2D(64, (3, 3), activation="relu"),  layers.MaxPooling2D((2, 2)),
-    layers.Conv2D(128, (3, 3), activation="relu"), layers.MaxPooling2D((2, 2)),
-    layers.GlobalAveragePooling2D(),
-    layers.Dropout(0.3),
-    layers.Dense(128, activation="relu"),
-    layers.Dense(6, activation="softmax"),
-])
+```
+fitness = distance parcourue sur sa route (0 à 1)
+        + 1     s'il atteint la base
+        + 0,5 × dégâts faits à la base / dégâts maximum
 ```
 
-**Modèle B : MobileNetV2 (entrée 160 × 160 × 3)**
+**Paramètres prévus** (à ajuster pendant les tests) :
 
-- Base `MobileNetV2(include_top=False, weights="imagenet")` **gelée** au début, puis GlobalAveragePooling2D → Dropout(0.2) → Dense(6, softmax).
-- 2e phase : dégeler les ~30 dernières couches et réentraîner avec un petit taux d'apprentissage (fine-tuning).
+| Paramètre | Valeur de départ |
+|---|---|
+| Taille de population (attaquants par vague) | 20 |
+| Élitisme | 2 |
+| Tournoi | k = 3 |
+| Taux de croisement | 0,8 |
+| Taux de mutation par gène | 0,15 |
+| Écart-type de la mutation | 0,1 |
+| Changement de route | 5 % |
+| Générations en entraînement accéléré | 200 par configuration de tours |
 
-**Hyperparamètres prévus**
+**Esquisse du code central** :
 
-- Lots de 32 images, 20 à 30 époques avec `EarlyStopping` (patience 5, sur la perte de validation).
-- Taux d'apprentissage : 0,001 (modèle A et tête du modèle B), 0,00001 pour le fine-tuning.
-- Séparation : environ 70 % entraînement / 15 % validation / 15 % test, par vidéo d'origine ; mes photos de salle en test supplémentaire.
-- Graine aléatoire fixe (`tf.keras.utils.set_random_seed`) pour pouvoir refaire les essais.
+```csharp
+List<Genome> NouvelleGeneration(List<Genome> pop)
+{
+    var triee = pop.OrderByDescending(g => g.fitness).ToList();
+    var enfants = triee.Take(elitisme).Select(g => g.Copie()).ToList();
+    while (enfants.Count < pop.Count)
+    {
+        Genome a = Tournoi(triee, 3), b = Tournoi(triee, 3);
+        Genome enfant = Random.value < tauxCroisement ? Croiser(a, b) : a.Copie();
+        enfant.Muter(tauxMutation, ecartType, tauxRoute);
+        enfants.Add(enfant);
+    }
+    return enfants;
+}
+```
 
 ## VISUALISATION
 
 ### Technologies de visualisation
 
-- **Graphiques d'apprentissage** (Matplotlib) : perte et exactitude, entraînement vs validation, côte à côte, pour les deux modèles.
-- **Matrice de confusion** 6 × 6 (scikit-learn) : voir quels exercices se confondent (je m'attends à squat ↔ soulevé de terre, pompe ↔ développé couché à cause de la position des bras).
-- **Cartes d'activation** de la 1re couche convolutive sur une de mes photos, comme dans le labo convolutif, pour voir ce que le réseau détecte (barre, bras, jambes).
-- **Démo** : une petite interface Gradio où on envoie une photo et qui affiche l'exercice avec un graphique en barres des 6 probabilités, puis une vidéo de moi à la salle avec l'exercice prédit écrit sur chaque image.
-- **Piste bonus (à confirmer selon le matériel)** : afficher l'exercice reconnu sur un petit écran LCD branché à un microcontrôleur (bonus AFFICHAGE).
+- **Le jeu lui-même** (Unity 2D) : chaque attaquant est **coloré selon son gène le plus fort** (rouge = vie, vert = vitesse, gris = armure, bleu = résistance), donc on voit la vague changer de couleur quand elle s'adapte.
+- **Panneau « meilleur attaquant »** après chaque vague : ses 4 gènes en barres, sa route et sa fitness.
+- **Graphique de fitness dans le jeu** : fitness max et moyenne par génération, tracé avec un `LineRenderer` ou l'UI d'Unity.
+- **Export CSV** de chaque entraînement pour faire les graphiques de la fiche Test dans un tableur.
+- **Démo** : jouer 5 vagues avec une seule stratégie (que des arbalètes), montrer les attaquants devenir blindés, puis changer de stratégie et les voir s'adapter de nouveau.
 
 ### Exemple
 
-*(coller ici la figure 1 de l'article DebuggerCafe : le GIF où le nom de l'exercice est écrit sur la vidéo, c'est le rendu que je vise pour la démo)*
+*(coller ici la capture « Most Powerful Enemy » d'Evo-Strike : c'est le genre de panneau que je veux après chaque vague)*

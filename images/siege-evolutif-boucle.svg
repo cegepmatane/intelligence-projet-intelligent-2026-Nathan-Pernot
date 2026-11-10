@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="400" viewBox="0 0 1600 400"><rect width="1600" height="470" fill="#fff"/>
+<text x="800.0" y="44" font-family="Liberation Sans, Arial, sans-serif" font-size="28" font-weight="bold" fill="#1d1d1d" text-anchor="middle">Siège Évolutif : une vague = une génération</text>
+<rect x="20" y="90" width="280" height="170" rx="12" fill="#fdecea" stroke="#b23a48" stroke-width="2"/>
+<text x="160.0" y="122" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1d1d1d" text-anchor="middle">1. Population</text>
+<text x="160.0" y="152" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">20 génomes</text>
+<text x="160.0" y="175" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">budget : vie, vitesse,</text>
+<text x="160.0" y="198" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">armure, résistance</text>
+<text x="160.0" y="221" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">+ route (0, 1 ou 2)</text>
+<rect x="340" y="90" width="280" height="170" rx="12" fill="#e8f0fb" stroke="#2f5f95" stroke-width="2"/>
+<text x="480.0" y="122" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1d1d1d" text-anchor="middle">2. Vague jouée</text>
+<text x="480.0" y="152" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">les attaquants suivent</text>
+<text x="480.0" y="175" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">leur route</text>
+<text x="480.0" y="198" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">les tours du joueur</text>
+<text x="480.0" y="221" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">tirent, gèlent, explosent</text>
+<rect x="660" y="90" width="280" height="170" rx="12" fill="#fff8e1" stroke="#c79a00" stroke-width="2"/>
+<text x="800.0" y="122" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1d1d1d" text-anchor="middle">3. Fitness</text>
+<text x="800.0" y="152" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">distance parcourue</text>
+<text x="800.0" y="175" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">+ 1 si base atteinte</text>
+<text x="800.0" y="198" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">+ dégâts à la base</text>
+<text x="800.0" y="221" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">→ CSV par génération</text>
+<rect x="980" y="90" width="280" height="170" rx="12" fill="#e9f5e8" stroke="#3d7a35" stroke-width="2"/>
+<text x="1120.0" y="122" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1d1d1d" text-anchor="middle">4. Sélection</text>
+<text x="1120.0" y="152" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">tournoi (k = 3)</text>
+<text x="1120.0" y="175" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">+ élitisme :</text>
+<text x="1120.0" y="198" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">les 2 meilleurs</text>
+<text x="1120.0" y="221" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">passent tels quels</text>
+<rect x="1300" y="90" width="280" height="170" rx="12" fill="#f3eefa" stroke="#6a4c93" stroke-width="2"/>
+<text x="1440.0" y="122" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1d1d1d" text-anchor="middle">5. Reproduction</text>
+<text x="1440.0" y="152" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">croisement uniforme</text>
+<text x="1440.0" y="175" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">mutation gaussienne</text>
+<text x="1440.0" y="198" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">budget renormalisé</text>
+<text x="1440.0" y="221" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">route mutée 5 %</text>
+<line x1="302" y1="175.0" x2="326" y2="175.0" stroke="#555" stroke-width="3"/><polygon points="338,175.0 324,167.0 324,183.0" fill="#555"/>
+<line x1="622" y1="175.0" x2="646" y2="175.0" stroke="#555" stroke-width="3"/><polygon points="658,175.0 644,167.0 644,183.0" fill="#555"/>
+<line x1="942" y1="175.0" x2="966" y2="175.0" stroke="#555" stroke-width="3"/><polygon points="978,175.0 964,167.0 964,183.0" fill="#555"/>
+<line x1="1262" y1="175.0" x2="1286" y2="175.0" stroke="#555" stroke-width="3"/><polygon points="1298,175.0 1284,167.0 1284,183.0" fill="#555"/>
+<path d="M 1440.0 262 V 320 H 160.0 V 274" fill="none" stroke="#6a4c93" stroke-width="3" stroke-dasharray="9 6"/>
+<polygon points="160.0,262 152.0,276 168.0,276" fill="#6a4c93"/>
+<text x="800.0" y="308" font-family="Liberation Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#6a4c93" text-anchor="middle">vague suivante : les attaquants s'adaptent aux tours du joueur</text>
+<text x="800.0" y="375" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#555" text-anchor="middle">Unity 6 · C# · 2D · algorithme génétique codé à la main · entraînement accéléré (Time.timeScale) + mode jeu</text>
+</svg>
