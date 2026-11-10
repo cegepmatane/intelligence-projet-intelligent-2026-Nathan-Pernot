@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="370" viewBox="0 0 1600 370"><rect width="1600" height="370" fill="#fff"/>
+<text x="800.0" y="46" font-family="Liberation Sans, Arial, sans-serif" font-size="28" font-weight="bold" fill="#1d1d1d" text-anchor="middle">GymVision : pipeline prévu</text>
+<rect x="30" y="110" width="300" height="190" rx="12" fill="#fdecea" stroke="#b23a48" stroke-width="2"/>
+<text x="180.0" y="142" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1d1d1d" text-anchor="middle">1. Données</text>
+<text x="180.0" y="174" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">Kaggle Workout/Exercise Images</text>
+<text x="180.0" y="198" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">6 classes gardées par script</text>
+<text x="180.0" y="222" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">~3 500 à 4 000 JPEG</text>
+<text x="180.0" y="246" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">séparation par vidéo d'origine</text>
+<text x="180.0" y="270" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">+ mes photos de salle (test)</text>
+<line x1="338" y1="205.0" x2="376" y2="205.0" stroke="#555" stroke-width="3"/><polygon points="388,205.0 374,197.0 374,213.0" fill="#555"/>
+<rect x="390" y="110" width="300" height="190" rx="12" fill="#e9f5e8" stroke="#3d7a35" stroke-width="2"/>
+<text x="540.0" y="142" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1d1d1d" text-anchor="middle">2. Préparation</text>
+<text x="540.0" y="174" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">redimension 128×128×3</text>
+<text x="540.0" y="198" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">pixels ÷ 255 → float32</text>
+<text x="540.0" y="222" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">augmentation : flip H,</text>
+<text x="540.0" y="246" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">rotation ±10°, zoom, luminosité</text>
+<text x="540.0" y="270" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">→ 6 000+ images</text>
+<line x1="698" y1="205.0" x2="736" y2="205.0" stroke="#555" stroke-width="3"/><polygon points="748,205.0 734,197.0 734,213.0" fill="#555"/>
+<rect x="750" y="110" width="380" height="190" rx="12" fill="#e8f0fb" stroke="#2f5f95" stroke-width="2"/>
+<text x="940.0" y="142" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1d1d1d" text-anchor="middle">3. Apprentissage (Keras, Colab GPU)</text>
+<text x="940.0" y="174" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">A : CNN de zéro</text>
+<text x="940.0" y="198" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">Conv 32 → 64 → 128 (3×3, ReLU)</text>
+<text x="940.0" y="222" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">+ MaxPooling 2×2 → Dense 128</text>
+<text x="940.0" y="246" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">B : MobileNetV2 pré-entraîné</text>
+<text x="940.0" y="270" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">Adam · entropie croisée · EarlyStopping</text>
+<line x1="1138" y1="205.0" x2="1176" y2="205.0" stroke="#555" stroke-width="3"/><polygon points="1188,205.0 1174,197.0 1174,213.0" fill="#555"/>
+<rect x="1190" y="110" width="380" height="190" rx="12" fill="#fff8e1" stroke="#c79a00" stroke-width="2"/>
+<text x="1380.0" y="142" font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold" fill="#1d1d1d" text-anchor="middle">4. Test et démo</text>
+<text x="1380.0" y="174" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">softmax : 6 probabilités</text>
+<text x="1380.0" y="198" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">ex. squat 0,91 · deadlift 0,06 …</text>
+<text x="1380.0" y="222" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">matrice de confusion 6×6</text>
+<text x="1380.0" y="246" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">sensibilité / spécificité</text>
+<text x="1380.0" y="270" font-family="Liberation Sans, Arial, sans-serif" font-size="15" font-weight="normal" fill="#333" text-anchor="middle">Gradio + vidéo annotée</text>
+<text x="800.0" y="345" font-family="Liberation Sans, Arial, sans-serif" font-size="17" font-weight="bold" fill="#555" text-anchor="middle">Classes : squat · deadlift · bench press · pull up · push up · barbell biceps curl</text>
+</svg>
