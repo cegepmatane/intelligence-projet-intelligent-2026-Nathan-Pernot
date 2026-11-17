@@ -19,8 +19,26 @@ Tower defense 2D fait de zéro dans Unity en C#. Chaque vague d'attaquants est u
 
 ## 📦 Étape 2 : Données (10 %)
 
-- [ ] Fiche Source de données & Univers de simulation
-- [ ] Projet Unity versionné : carte, 2-3 routes, 3 tours, attaquants qui lisent un génome (univers sans IA)
+- [x] **Fiche 2 - Sources des données & Univers de simulation** : [fiche-2-sources-donnees.md](fiches/fiche-2-sources-donnees.md) · Google Doc : 🔴 LIEN
+- [x] **Univers sans IA** versionné dans [SiegeEvolutif/](SiegeEvolutif/) (Unity 6000.3.27f1) : carte 24 × 14, 3 routes, 3 tours, attaquants qui lisent un génome, mesures et fitness en CSV, graine reproductible
+- [x] **Mesure de la pression de sélection** avec des populations au hasard : [analyse/pression_selection.py](analyse/pression_selection.py), données dans [resultats/](resultats/)
+- [ ] Validation de la prof
+
+![L'univers à l'étape 2](images/univers-etape2.png)
+
+### Lancer l'univers
+
+- **Éditeur** : ouvrir `SiegeEvolutif/` dans Unity Hub (6000.3.27f1), scène `Assets/Scenes/Jeu.unity`, Play. Sur l'objet `Jeu` : mode (Jeu / Entraînement), graine, défense, vitesse.
+- **Commandes en jeu** : 1 / 2 / 3 choisir la tour · clic gauche construire · clic droit vendre · Espace lancer la vague · A vagues automatiques · V vitesse · P défense préparée.
+- **Compiler** (Linux) : menu *Siege Evolutif > Compiler Linux*, ou
+  `Unity -batchmode -nographics -projectPath SiegeEvolutif -executeMethod ConstruireProjet.CompilerLinux`
+- **Entraînement accéléré sans affichage** :
+  ```bash
+  SiegeEvolutif/Build/Linux/SiegeEvolutif.x86_64 -batchmode -nographics -entrainement \
+      -graine 7 -generations 30 -defense arbaletes -vitesse 50
+  python3 analyse/pression_selection.py SiegeEvolutif/Build/Linux/Resultats
+  ```
+  Défenses : `arbaletes`, `canons`, `givre`, `mixte`, `centre`. Les CSV sont écrits dans `Resultats/` à côté du projet ou de l'exécutable.
 
 ## 🎓 Étape 3 : Apprentissage (10 %)
 

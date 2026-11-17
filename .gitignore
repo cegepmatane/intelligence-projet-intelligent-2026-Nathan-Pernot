@@ -1,0 +1,33 @@
+# Unity (projet SiegeEvolutif)
+SiegeEvolutif/[Ll]ibrary/
+SiegeEvolutif/[Tt]emp/
+SiegeEvolutif/[Oo]bj/
+SiegeEvolutif/[Bb]uild/
+SiegeEvolutif/[Bb]uilds/
+SiegeEvolutif/[Ll]ogs/
+SiegeEvolutif/[Uu]ser[Ss]ettings/
+SiegeEvolutif/[Mm]emoryCaptures/
+SiegeEvolutif/[Rr]ecordings/
+SiegeEvolutif/.vs/
+SiegeEvolutif/.vscode/
+SiegeEvolutif/.idea/
+SiegeEvolutif/*.csproj
+SiegeEvolutif/*.sln
+SiegeEvolutif/*.slnx
+SiegeEvolutif/*.user
+SiegeEvolutif/*.pidb
+SiegeEvolutif/*.booproj
+SiegeEvolutif/*.svd
+SiegeEvolutif/*.pdb
+SiegeEvolutif/*.mdb
+SiegeEvolutif/*.opendb
+SiegeEvolutif/*.VC.db
+SiegeEvolutif/*.apk
+SiegeEvolutif/*.aab
+SiegeEvolutif/*.unitypackage
+SiegeEvolutif/crashlytics-build.properties
+
+# Résultats bruts des entraînements (on garde seulement ceux copiés dans resultats/)
+SiegeEvolutif/Resultats/
+
+.DS_Store
