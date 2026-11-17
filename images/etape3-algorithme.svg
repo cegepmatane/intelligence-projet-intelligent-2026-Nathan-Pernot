@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" font-family="sans-serif" font-size="14">
+  <rect width="100%" height="100%" fill="white"/>
+  <defs>
+    <marker id="f" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <text x="500" y="30" font-size="20" font-weight="bold" text-anchor="middle">Siège Évolutif : une vague = une génération</text>
+
+  <!-- boucle -->
+  <g stroke="#444" stroke-width="2" fill="none" marker-end="url(#f)">
+    <line x1="190" y1="95" x2="250" y2="95"/>
+    <line x1="440" y1="95" x2="500" y2="95"/>
+    <line x1="690" y1="95" x2="750" y2="95"/>
+    <line x1="845" y1="125" x2="845" y2="185"/>
+    <line x1="750" y1="215" x2="690" y2="215"/>
+    <line x1="500" y1="215" x2="440" y2="215"/>
+    <line x1="250" y1="215" x2="190" y2="215"/>
+    <path d="M95,185 L95,125"/>
+  </g>
+  <g stroke="#333" stroke-width="1.5">
+    <rect x="10" y="65" width="180" height="60" rx="8" fill="#e3f2fd"/>
+    <rect x="250" y="65" width="190" height="60" rx="8" fill="#fff3e0"/>
+    <rect x="500" y="65" width="190" height="60" rx="8" fill="#fff3e0"/>
+    <rect x="750" y="65" width="190" height="60" rx="8" fill="#fce4ec"/>
+    <rect x="750" y="185" width="190" height="60" rx="8" fill="#e8f5e9"/>
+    <rect x="500" y="185" width="190" height="60" rx="8" fill="#e8f5e9"/>
+    <rect x="250" y="185" width="190" height="60" rx="8" fill="#e8f5e9"/>
+    <rect x="10" y="185" width="180" height="60" rx="8" fill="#e8f5e9"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="100" y="90" font-weight="bold">Population P = 20</text>
+    <text x="100" y="110" font-size="12">génomes (gén. 1 : hasard)</text>
+    <text x="345" y="90" font-weight="bold">Vague dans Unity</text>
+    <text x="345" y="110" font-size="12">les tours tirent, Physics2D</text>
+    <text x="595" y="90" font-weight="bold">Mesure de la fitness</text>
+    <text x="595" y="110" font-size="12">progression + arrivée + dégâts</text>
+    <text x="845" y="90" font-weight="bold">Tri + élitisme</text>
+    <text x="845" y="110" font-size="12">les 2 meilleurs sont copiés</text>
+    <text x="845" y="210" font-weight="bold">Tournoi k = 3</text>
+    <text x="845" y="230" font-size="12">×2 : un père, une mère</text>
+    <text x="595" y="210" font-weight="bold">Croisement uniforme</text>
+    <text x="595" y="230" font-size="12">probabilité 0,8</text>
+    <text x="345" y="210" font-weight="bold">Mutation gaussienne</text>
+    <text x="345" y="230" font-size="12">0,15 par gène, σ = 0,1</text>
+    <text x="100" y="210" font-weight="bold">Renormaliser</text>
+    <text x="100" y="230" font-size="12">route : 5 % de changement</text>
+  </g>
+  <text x="105" y="160" font-size="12" fill="#555">jusqu'à 20 enfants</text>
+
+  <!-- exemple -->
+  <text x="20" y="300" font-size="16" font-weight="bold">Exemple sur un génome (budget vie / vitesse / armure / résistance + route)</text>
+  <g font-family="monospace" font-size="14" xml:space="preserve">
+    <text x="20" y="335">père    [0.40  0.10  0.35  0.15] route Sud</text>
+    <text x="20" y="360">mère    [0.10  0.50  0.20  0.20] route Centre</text>
+    <text x="20" y="390" fill="#2e7d32">uniforme: père  mère  père  mère   route père</text>
+    <text x="20" y="415">enfant  [0.40  0.50  0.35  0.20] somme 1.45 → /1.45</text>
+    <text x="20" y="440">        [0.28  0.34  0.24  0.14] route Sud</text>
+    <text x="20" y="470" fill="#c62828">mutation: armure + N(0,1)×0.1 = +0.12</text>
+    <text x="20" y="495">        [0.28  0.34  0.36  0.14] somme 1.12 → /1.12</text>
+    <text x="20" y="520" font-weight="bold">enfant  [0.25  0.30  0.32  0.13] route Sud</text>
+  </g>
+  <g font-size="13" fill="#333">
+    <text x="560" y="335">Tournoi k = 3 : on tire 3 attaquants au hasard</text>
+    <text x="560" y="355">et le plus haut en fitness devient parent.</text>
+    <text x="560" y="385">Renormaliser : un gène négatif devient 0 et</text>
+    <text x="560" y="405">la somme revient à 1 (budget fixe : plus de vie</text>
+    <text x="560" y="425">veut dire moins de vitesse, d'armure ou de résistance).</text>
+    <text x="560" y="455">Box-Muller : N(0,1) = √(−2 ln u₁) · cos(2π u₂)</text>
+    <text x="560" y="485">Fitness = progression (0 à 1)</text>
+    <text x="560" y="505">  + 1 si l'attaquant atteint la base</text>
+    <text x="560" y="525">  + 0,5 × dégâts à la base / 200   (max 2,5)</text>
+  </g>
+  <text x="20" y="590" font-size="12" fill="#555">Tous les tirages passent par UnityEngine.Random initialisé avec la graine : la même graine redonne la même évolution.</text>
+</svg>

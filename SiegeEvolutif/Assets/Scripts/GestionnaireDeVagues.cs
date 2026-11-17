@@ -8,8 +8,8 @@ using UnityEngine;
 /// ou arrivés, calcule la fitness, écrit le CSV, puis prépare la population
 /// suivante.
 ///
-/// Étape 2 (univers sans IA) : la population suivante est tirée au hasard.
-/// Étape 3 : ProchainePopulation sera remplacée par l'algorithme génétique.
+/// ProchainePopulation : l'algorithme génétique (Evolution.cs) par défaut, ou un
+/// tirage au hasard (témoin sans IA de l'étape 2, option -aleatoire).
 /// </summary>
 public class GestionnaireDeVagues : MonoBehaviour
 {

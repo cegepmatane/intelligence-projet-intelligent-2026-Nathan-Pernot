@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 ///
 /// Ligne de commande (version compilée) :
 ///   -entrainement -graine 42 -generations 200 -defense mixte -vitesse 20
-///   (option : -capture image.png -captureApres 30)
+///   (options : -aleatoire = témoin sans IA ; -capture image.png -captureApres 30)
 /// </summary>
 public class Jeu : MonoBehaviour
 {
@@ -33,6 +33,11 @@ public class Jeu : MonoBehaviour
     public string defense = "mixte";
     public int generationsMax = 200;
     public float vitesseEntrainement = 20f;
+    [Tooltip("Faux = vagues tirées au hasard (témoin sans IA, option -aleatoire)")]
+    public bool algorithmeGenetique = true;
+
+    [Header("Algorithme génétique")]
+    public Evolution evolution = new Evolution();
 
     // -capture fichier.png -captureApres 30 : capture d'écran après 30 s de jeu (pour les fiches)
     string captureFichier;
@@ -75,10 +80,14 @@ public class Jeu : MonoBehaviour
         baseJoueur.transform.position = carte.PositionBase;
         baseJoueur.Initialiser(vieBase, mode == Mode.Entrainement);
 
-        string prefixe = mode == Mode.Entrainement ? $"entrainement-{defense}" : "jeu";
+        string prefixe = mode == Mode.Entrainement
+            ? $"{(algorithmeGenetique ? "ag" : "aleatoire")}-{defense}"
+            : "jeu";
         journal = new JournalCsv(prefixe, graine);
 
         vagues = new GameObject("Vagues").AddComponent<GestionnaireDeVagues>();
+        evolution.nbRoutes = carte.NbRoutes;
+        if (algorithmeGenetique) vagues.ProchainePopulation = evolution.NouvelleGeneration;
         vagues.Initialiser(carte, baseJoueur, reglagesAttaquant, journal);
         vagues.VagueTerminee += QuandVagueTerminee;
         vagues.AttaquantTue += _ => or += orParAttaquantTue;
@@ -107,6 +116,7 @@ public class Jeu : MonoBehaviour
             switch (a[i])
             {
                 case "-entrainement": mode = Mode.Entrainement; break;
+                case "-aleatoire": algorithmeGenetique = false; break;
                 case "-graine": int.TryParse(suivant, out graine); break;
                 case "-generations": int.TryParse(suivant, out generationsMax); break;
                 case "-defense": if (suivant != null) defense = suivant; break;

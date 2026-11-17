@@ -33,7 +33,7 @@ def main(dossier):
         tues = [r for r in lignes if r["atteint_base"] == "0"]
         top = sorted(lignes, key=lambda r: -float(r["fitness"]))[: len(lignes) // 5]
         routes = " ".join(f"{sum(r['route'] == str(k) for r in top) / len(top):.2f}" for k in range(3))
-        nom = os.path.basename(f).split("_")[1].replace("entrainement-", "")
+        nom = os.path.basename(f).split("_")[1].replace("entrainement-", "").replace("aleatoire-", "")
         print(f"{nom:10} {len(lignes):4} {len(arrives) / len(lignes):7.0%} | {moyennes(arrives)} | "
               f"{moyennes(tues)} | {moyennes(top)} | {routes}")
 
