@@ -15,14 +15,12 @@ Tower defense 2D fait de zéro dans Unity en C#. Chaque vague d'attaquants est u
   - Fiche courte : [Smooth Jazz Tower Defence](fiches/2-projet-inspirant-smooth-jazz-td-courte.md) · Google Doc : 🔴 LIEN
   - Fiche courte : [A NEAT Approach to Wave Generation](fiches/3-projet-inspirant-neat-wave-generation-courte.md) · Google Doc : 🔴 LIEN
 - [x] **Fiche Formulation de projet** (6 points) : [formulation-du-projet.md](fiches/formulation-du-projet.md) · Google Doc : 🔴 LIEN
-- [ ] Validation de la prof
 
 ## 📦 Étape 2 : Données (10 %)
 
 - [x] **Fiche 2 - Sources des données & Univers de simulation** : [fiche-2-sources-donnees.md](fiches/fiche-2-sources-donnees.md) · Google Doc : 🔴 LIEN
 - [x] **Univers sans IA** versionné dans [SiegeEvolutif/](SiegeEvolutif/) (Unity 6000.3.27f1) : carte 24 × 14, 3 routes, 3 tours, attaquants qui lisent un génome, mesures et fitness en CSV, graine reproductible
 - [x] **Mesure de la pression de sélection** avec des populations au hasard : [analyse/pression_selection.py](analyse/pression_selection.py), données dans [resultats/](resultats/)
-- [ ] Validation de la prof
 
 ![L'univers à l'étape 2](images/univers-etape2.png)
 
