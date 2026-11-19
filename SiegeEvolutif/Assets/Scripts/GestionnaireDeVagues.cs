@@ -43,6 +43,9 @@ public class GestionnaireDeVagues : MonoBehaviour
         ProchainePopulation ??= _ => PopulationAleatoire();
     }
 
+    /// <summary>Remplace la population de la prochaine vague (ex. : rejouer un champion).</summary>
+    public void DefinirPopulation(List<Genome> p) { if (!VagueEnCours) Population = p; }
+
     public List<Genome> PopulationAleatoire()
     {
         var p = new List<Genome>(taillePopulation);

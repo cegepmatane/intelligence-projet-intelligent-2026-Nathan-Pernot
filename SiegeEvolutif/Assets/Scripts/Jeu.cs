@@ -10,7 +10,11 @@ using UnityEngine.SceneManagement;
 ///
 /// Ligne de commande (version compilée) :
 ///   -entrainement -graine 42 -generations 200 -defense mixte -vitesse 20
-///   (options : -aleatoire = témoin sans IA ; -capture image.png -captureApres 30)
+///   options : -aleatoire = témoin sans IA ;
+///             -champion 0.6,0.4,0,0,2 = rejoue ce génome sans évolution ;
+///             -degatsTours 1.5 = tours plus fortes (robustesse) ;
+///             -population 40 -mutation 0.3 = réglages de l'algorithme génétique ;
+///             -capture image.png -captureGeneration 150 -captureApres 8
 /// </summary>
 public class Jeu : MonoBehaviour
 {
@@ -36,12 +40,23 @@ public class Jeu : MonoBehaviour
     [Tooltip("Faux = vagues tirées au hasard (témoin sans IA, option -aleatoire)")]
     public bool algorithmeGenetique = true;
 
+    [Tooltip("Rejoue ce génome (vie,vitesse,armure,resistance,route) à chaque vague, sans évolution (option -champion)")]
+    public string genomeChampion = "";
+    [Tooltip("Multiplie les dégâts de toutes les tours (test de robustesse, option -degatsTours)")]
+    public float multiplicateurDegats = 1f;
+    [Tooltip("Taille de la population (option -population)")]
+    public int taillePopulation = 20;
+
     [Header("Algorithme génétique")]
     public Evolution evolution = new Evolution();
 
-    // -capture fichier.png -captureApres 30 : capture d'écran après 30 s de jeu (pour les fiches)
+    // -capture fichier.png -captureApres 30 : capture d'écran 30 s (temps de jeu) après le début
+    // de la vague -captureGeneration (1 par défaut), pour les fiches
     string captureFichier;
     float captureApres = 20f;
+    int captureGeneration = 1; // -captureGeneration 150 : capture pendant la vague 150
+    int generationVue;
+    float debutVague;
 
     Carte carte;
     BaseJoueur baseJoueur;
@@ -65,7 +80,15 @@ public class Jeu : MonoBehaviour
 
         if (reglagesAttaquant == null) reglagesAttaquant = ScriptableObject.CreateInstance<ReglagesAttaquant>();
         for (int i = 0; i < 3; i++)
+        {
             if (reglagesTours[i] == null) reglagesTours[i] = ReglagesTour.ParDefaut((TypeTour)i);
+            if (!Mathf.Approximately(multiplicateurDegats, 1f))
+            {
+                reglagesTours[i] = Instantiate(reglagesTours[i]); // copie : l'asset ne change pas
+                reglagesTours[i].degats *= multiplicateurDegats;
+            }
+        }
+        bool champion = !string.IsNullOrEmpty(genomeChampion);
 
         cam = Camera.main;
         if (cam == null) cam = new GameObject("Camera", typeof(Camera)).GetComponent<Camera>();
@@ -81,14 +104,22 @@ public class Jeu : MonoBehaviour
         baseJoueur.Initialiser(vieBase, mode == Mode.Entrainement);
 
         string prefixe = mode == Mode.Entrainement
-            ? $"{(algorithmeGenetique ? "ag" : "aleatoire")}-{defense}"
+            ? $"{(champion ? "champion" : algorithmeGenetique ? "ag" : "aleatoire")}-{defense}" +
+              (Mathf.Approximately(multiplicateurDegats, 1f) ? "" :
+                  string.Format(CultureInfo.InvariantCulture, "-degats{0:0.##}", multiplicateurDegats)) +
+              (taillePopulation == 20 ? "" : $"-p{taillePopulation}") +
+              (Mathf.Approximately(evolution.tauxMutation, 0.15f) ? "" :
+                  string.Format(CultureInfo.InvariantCulture, "-m{0:0.##}", evolution.tauxMutation))
             : "jeu";
         journal = new JournalCsv(prefixe, graine);
 
         vagues = new GameObject("Vagues").AddComponent<GestionnaireDeVagues>();
+        vagues.taillePopulation = taillePopulation;
         evolution.nbRoutes = carte.NbRoutes;
-        if (algorithmeGenetique) vagues.ProchainePopulation = evolution.NouvelleGeneration;
+        if (champion) vagues.ProchainePopulation = _ => Clones(Genome.Lire(genomeChampion));
+        else if (algorithmeGenetique) vagues.ProchainePopulation = evolution.NouvelleGeneration;
         vagues.Initialiser(carte, baseJoueur, reglagesAttaquant, journal);
+        if (champion) vagues.DefinirPopulation(Clones(Genome.Lire(genomeChampion)));
         vagues.VagueTerminee += QuandVagueTerminee;
         vagues.AttaquantTue += _ => or += orParAttaquantTue;
 
@@ -117,10 +148,19 @@ public class Jeu : MonoBehaviour
             {
                 case "-entrainement": mode = Mode.Entrainement; break;
                 case "-aleatoire": algorithmeGenetique = false; break;
+                case "-champion": if (suivant != null) genomeChampion = suivant; break;
+                case "-population": int.TryParse(suivant, out taillePopulation); break;
+                case "-mutation":
+                    float.TryParse(suivant, NumberStyles.Float, CultureInfo.InvariantCulture, out evolution.tauxMutation);
+                    break;
+                case "-degatsTours":
+                    float.TryParse(suivant, NumberStyles.Float, CultureInfo.InvariantCulture, out multiplicateurDegats);
+                    break;
                 case "-graine": int.TryParse(suivant, out graine); break;
                 case "-generations": int.TryParse(suivant, out generationsMax); break;
                 case "-defense": if (suivant != null) defense = suivant; break;
                 case "-capture": captureFichier = suivant; break;
+                case "-captureGeneration": int.TryParse(suivant, out captureGeneration); break;
                 case "-captureApres":
                     float.TryParse(suivant, NumberStyles.Float, CultureInfo.InvariantCulture, out captureApres);
                     break;
@@ -147,6 +187,14 @@ public class Jeu : MonoBehaviour
             else vagues.LancerVague();
         }
         else if (vaguesAuto && !baseJoueur.Detruite) vagues.LancerVague();
+    }
+
+    /// <summary>Une vague entière du même génome (test de robustesse du champion).</summary>
+    System.Collections.Generic.List<Genome> Clones(Genome g)
+    {
+        var p = new System.Collections.Generic.List<Genome>(vagues.taillePopulation);
+        for (int i = 0; i < vagues.taillePopulation; i++) p.Add(g.Copie());
+        return p;
     }
 
     void Quitter()
@@ -215,7 +263,8 @@ public class Jeu : MonoBehaviour
     void Update()
     {
         if (Screen.width != tailleEcran.x || Screen.height != tailleEcran.y) CadrerCamera();
-        if (captureFichier != null && Time.time >= captureApres)
+        if (vagues.Generation != generationVue) { generationVue = vagues.Generation; debutVague = Time.time; }
+        if (captureFichier != null && vagues.Generation >= captureGeneration && Time.time - debutVague >= captureApres)
         {
             ScreenCapture.CaptureScreenshot(captureFichier);
             Debug.Log($"[Capture] {captureFichier}");

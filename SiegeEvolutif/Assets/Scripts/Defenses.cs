@@ -27,7 +27,17 @@ public static class Defenses
         new Vector2Int(16, 6), new Vector2Int(19, 8), new Vector2Int(22, 6), new Vector2Int(22, 8),
     };
 
-    public static readonly string[] Noms = { "arbaletes", "canons", "givre", "mixte", "centre" };
+    // Passages obligés : l'entrée (x 0 à 2) et la sortie (x 21 à 23) sont communes
+    // aux 3 routes. Une tour placée là touche tous les attaquants, quelle que soit
+    // leur route : plus de trou à exploiter.
+    static readonly Placement[] PASSAGES =
+    {
+        new Placement(TypeTour.Givre, 3, 6), new Placement(TypeTour.Canon, 1, 8),
+        new Placement(TypeTour.Arbalete, 1, 6), new Placement(TypeTour.Arbalete, 20, 8),
+        new Placement(TypeTour.Arbalete, 20, 6),
+    };
+
+    public static readonly string[] Noms = { "arbaletes", "canons", "givre", "mixte", "centre", "forte" };
 
     public static string Description(string nom) => nom switch
     {
@@ -36,6 +46,7 @@ public static class Defenses
         "givre" => "4 givres + 4 arbalètes (favorise la résistance et la vie)",
         "mixte" => "3 arbalètes, 3 canons, 2 givres répartis",
         "centre" => "8 arbalètes et canons sur la route du centre (favorise les autres routes)",
+        "forte" => "mixte + 5 tours aux passages obligés (entrée et sortie communes aux 3 routes)",
         _ => "aucune tour",
     };
 
@@ -56,6 +67,14 @@ public static class Defenses
                     new Placement(TypeTour.Arbalete, 7, 4), new Placement(TypeTour.Canon, 15, 4),
                 };
             case "centre": return Alterner(CENTRE, TypeTour.Arbalete, TypeTour.Canon);
+            case "forte":
+            {
+                var mixte = Obtenir("mixte");
+                var p = new Placement[mixte.Length + PASSAGES.Length];
+                mixte.CopyTo(p, 0);
+                PASSAGES.CopyTo(p, mixte.Length);
+                return p;
+            }
             default: return new Placement[0];
         }
     }

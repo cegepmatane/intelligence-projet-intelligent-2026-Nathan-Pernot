@@ -46,6 +46,20 @@ public class Genome
         for (int i = 0; i < NB_GENES; i++) budget[i] /= somme;
     }
 
+    /// <summary>Lit « vie,vitesse,armure,resistance,route » (ex. 0.6,0.4,0,0,2), puis normalise.</summary>
+    public static Genome Lire(string texte)
+    {
+        var morceaux = texte.Split(',');
+        if (morceaux.Length != NB_GENES + 1)
+            throw new System.FormatException($"Génome attendu : {NB_GENES} gènes + route, reçu « {texte} »");
+        var g = new Genome();
+        for (int i = 0; i < NB_GENES; i++)
+            g.budget[i] = float.Parse(morceaux[i], CultureInfo.InvariantCulture);
+        g.route = int.Parse(morceaux[NB_GENES], CultureInfo.InvariantCulture);
+        g.Normaliser();
+        return g;
+    }
+
     public Genome Copie()
     {
         var g = new Genome { route = route, fitness = fitness };
