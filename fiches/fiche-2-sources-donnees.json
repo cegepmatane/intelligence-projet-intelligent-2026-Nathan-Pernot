@@ -1,0 +1,94 @@
+{
+  "type": "fiche-2-sources-donnees",
+  "date": "2026-11-19T18:06:07.000Z",
+  "identite": {
+    "nomEtudiant": "Nathan Pernot",
+    "depotGithub": "https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot"
+  },
+  "etat": {
+    "sourcesInspirants": [
+      {
+        "projet": "Evo-Strike",
+        "source": "Jeu complet Unity / C# : scènes, préfabriqués, code de l'algorithme génétique (Thomas Fisher, Swansea University)",
+        "licence": "Aucune licence dans le dépôt : tous droits réservés par défaut. Je peux lire le code pour comprendre, pas le copier.",
+        "urls": "https://github.com/ThomasFisherSE/Evo-Strike"
+      },
+      {
+        "projet": "Smooth Jazz Tower Defence",
+        "source": "Jeu Python / pyglet, code et images faits pendant PyWeek #13 (Brian McKenna et l'équipe « gradlassians »)",
+        "licence": "Non précisée sur la page PyWeek",
+        "urls": "https://pyweek.org/e/gradlassians · https://brianmckenna.org/blog/pyweek_13"
+      },
+      {
+        "projet": "A NEAT Approach to Wave Generation",
+        "source": "Tower defense Unity 2020.2 + UnitySharpNeat (portage Unity de SharpNEAT) (Daniel Hind et Carlo Harvey, Birmingham City University)",
+        "licence": "Article en accès libre ; le jeu n'est pas publié. SharpNEAT : MIT.",
+        "urls": "https://www.open-access.bcu.ac.uk/13568/1/A_NEAT_Approach_to_Wave_Generation_in_Tower_Defense_Games___IMET.pdf · https://github.com/colgreen/sharpneat"
+      }
+    ],
+    "sourcesInternet": [
+      {
+        "type": "LIBRAIRIE GRAPHIQUE / MOTEUR PHYSIQUE",
+        "source": "Unity 6.3 LTS (6000.3.27f1), moteur et éditeur (Unity Technologies)",
+        "licence": "Unity Personal (gratuit sous un seuil de revenus)",
+        "urls": "https://unity.com/releases/editor/archive"
+      },
+      {
+        "type": "LIBRAIRIE GRAPHIQUE / MOTEUR PHYSIQUE",
+        "source": "Physics2D d'Unity, basée sur Box2D (Erin Catto) : colliders, requêtes de zone",
+        "licence": "Box2D : MIT",
+        "urls": "https://docs.unity3d.com/Manual/2d-physics/2d-physics.html · https://github.com/erincatto/box2d"
+      },
+      {
+        "type": "LIBRAIRIE GRAPHIQUE / MOTEUR PHYSIQUE",
+        "source": "Tilemap d'Unity (module com.unity.modules.tilemap) : la grille de la carte",
+        "licence": "Inclus dans Unity",
+        "urls": "https://docs.unity3d.com/Manual/tilemaps/tilemaps-landing.html"
+      },
+      {
+        "type": "LIBRAIRIE GRAPHIQUE / MOTEUR PHYSIQUE",
+        "source": "Unity ML-Agents (Unity Technologies) : apprentissage par renforcement dans Unity. Pas utilisé (je fais un algorithme génétique à la main), mais c'est l'autre voie pour le défenseur automatique.",
+        "licence": "Apache 2.0",
+        "urls": "https://github.com/Unity-Technologies/ml-agents"
+      },
+      {
+        "type": "WEB",
+        "source": "GeneticSharp (Diego Giacomelli) : librairie C# d'algorithmes génétiques, compatible Unity. Pas utilisée : l'énoncé me fait coder l'algorithme moi-même ; elle sert à vérifier mes opérateurs.",
+        "licence": "MIT",
+        "urls": "https://github.com/giacomelli/GeneticSharp"
+      },
+      {
+        "type": "WEB",
+        "source": "SharpNEAT (Colin Green) : neuroévolution en C#, utilisée par le projet NEAT ci-dessus",
+        "licence": "MIT",
+        "urls": "https://github.com/colgreen/sharpneat"
+      },
+      {
+        "type": "UNIVERS / JEU EXISTANT",
+        "source": "evotd (jsnell) : tower defense JavaScript avec une IA évolutive (le code de l'univers est lisible)",
+        "licence": "MIT",
+        "urls": "https://github.com/jsnell/evotd"
+      },
+      {
+        "type": "UNIVERS / JEU EXISTANT",
+        "source": "genetic-zombie (psosnicki) : simulation Unity / C#, des agents qui évoluent pour trouver un chemin",
+        "licence": "MIT",
+        "urls": "https://github.com/psosnicki/genetic-zombie"
+      },
+      {
+        "type": "ASSETS / GÉNÉRATEUR PROCÉDURAL",
+        "source": "Tower Defense (top-down) (Kenney) : 300 fichiers d'images 2D (tuiles de terrain, tours, unités). Pour l'apparence à la fin de la session.",
+        "licence": "CC0 (domaine public)",
+        "urls": "https://kenney.nl/assets/tower-defense-top-down"
+      }
+    ],
+    "compositionJeu": "Il n'y a pas de banque de données : chaque vague produit ses données. Une vague = une génération de 20 attaquants ; chaque attaquant donne une ligne de mesures (CSV) et une fitness.\n\nÉléments produits par un processus aléatoire\n\nÉlément | Où dans le code | Fonction\nPopulation de départ : chaque gène tiré dans [0, 1], puis le budget normalisé (somme = 1) ; la route tirée parmi {0, 1, 2} | Genome.Aleatoire | Random.value, Random.Range(0, nbRoutes)\nOrdre d'apparition des attaquants dans la vague (mélange de Fisher-Yates) | GestionnaireDeVagues.Vague | Random.Range(0, i + 1)\nIntervalle entre deux apparitions : 0,5 s + [0 ; 0,3] s | GestionnaireDeVagues.Vague | Random.Range(0f, 0.3f)\nDégâts de chaque tir : ± 10 % | Tour.Toucher | Random.Range(0.9f, 1.1f)\n(Étape 3) Sélection par tournoi, croisement uniforme, mutation gaussienne (Box-Muller), changement de route | Evolution (à venir) | Random.value, Random.Range\n\nCe qui n'est pas aléatoire : la carte (3 routes fixes), les réglages des tours et des attaquants (fichiers .asset), et les défenses préparées pour l'entraînement.\n\nFonction aléatoire et algorithme : UnityEngine.Random, un générateur pseudo-aléatoire de type Xorshift128 (Marsaglia). Les nombres ont l'air aléatoires mais sont entièrement déterminés par la graine. Je fixe la graine au départ avec Random.InitState(graine) (option -graine en ligne de commande, affichée dans le jeu et écrite dans le nom du CSV).\n\nVérifié : deux entraînements avec -graine 42 donnent des fichiers CSV identiques octet pour octet (cmp). Pour y arriver, tout se passe au pas fixe de la physique (FixedUpdate, WaitForFixedUpdate) : le résultat ne dépend pas des images par seconde ni de l'accélération du temps (Time.timeScale à ×3 ou ×50 donne la même partie). En mode jeu, le joueur ajoute son propre hasard (le moment où il clique), donc une partie jouée ne se rejoue pas à l'identique.\n\nCritique du concept d'univers et de la pression sélective\n\nLa pression de sélection vient de 3 éléments : les tours (3 types qui contrent chacun un profil), les routes (3 longueurs : centre 23 cases, sud 31, nord 39) et l'or du joueur (il ne peut pas tout couvrir). Pour la mesurer avant d'avoir l'algorithme génétique, j'ai lancé 30 vagues de 20 attaquants tirés au hasard (600 attaquants) contre chacune des 5 défenses préparées, puis comparé les gènes des attaquants qui survivent à ceux qui meurent (analyse/pression_selection.py). Au hasard, chaque gène vaut 0,25 en moyenne ; un gène plus haut chez les survivants est un gène que l'univers favorise.\n\nPremière version (armure en pourcentage : armure = 60 % × g_armure) : l'armure n'était jamais favorisée, même contre les arbalètes (0,25 chez les survivants contre 0,26 chez les morts). Le calcul l'explique : avec vie = 40 + 160 × g_vie, mettre une part de budget en vie ajoute environ 2 fois plus de « vie effective » que la mettre en armure. Le jeu promettait « les arbalètes poussent vers l'armure » et l'univers ne le faisait pas.\n\nCorrection : une armure fixe, comme dans la plupart des tower defense : chaque coup perd 10 × g_armure points de dégâts (minimum 15 % du coup). Elle bloque les petits coups rapides (arbalète : 8 dégâts) mais presque rien contre le canon (30 dégâts, perce 70 % de l'armure).\n\nRésultat avec l'armure fixe (resultats/etape2-armure-fixe, graine 7) :\n\nDéfense (8 tours) | Arrivés à la base | Gènes des arrivés (vie / vit / arm / rés) | Gènes des tués | Routes du top 20 % (N / C / S)\narbalètes | 59 % | 0,26 / 0,25 / 0,28 / 0,21 | 0,23 / 0,27 / 0,23 / 0,28 | 0,16 / 0,24 / 0,60\ncanons | 12 % | 0,30 / 0,30 / 0,22 / 0,18 | 0,25 / 0,23 / 0,26 / 0,26 | 0,21 / 0,33 / 0,47\ngivre (4 givres + 4 arbalètes) | 91 % | 0,25 / 0,24 / 0,25 / 0,25 | 0,20 / 0,21 / 0,21 / 0,37 | 0,11 / 0,49 / 0,40\nmixte | 53 % | 0,27 / 0,27 / 0,24 / 0,22 | 0,22 / 0,23 / 0,25 / 0,30 | 0,18 / 0,41 / 0,41\ncentre (tout sur la route du centre) | 10 % | 0,29 / 0,28 / 0,24 / 0,19 | 0,25 / 0,24 / 0,25 / 0,27 | 0,11 / 0,00 / 0,89\n\nCe que ça montre :\n\n- Ce qui marche : les contres existent. Contre les arbalètes, les survivants ont plus d'armure ; contre les canons, ils misent sur la vie et la vitesse et laissent tomber l'armure. La route est la pression la plus forte : quand le centre est bloqué, aucun des meilleurs attaquants ne le prend (0 %), ils passent au sud.\n- Pièges que je vois :\n  1. La résistance n'est jamais favorisée. Le givre fait trop peu de dégâts : avec la défense « givre », 91 % des attaquants arrivent, donc il n'y a presque pas de sélection. À corriger à l'étape Test (givre plus fort ou qui rend la cible plus fragile).\n  2. La fitness favorise la vie. Parmi les attaquants qui arrivent, le terme 0,5 × dégâts à la base vaut la vie restante, donc les plus gros gagnent. Le top 20 % a toujours plus de vie (0,28 à 0,37) que les survivants. Si c'est trop fort, l'évolution convergera vers « tout en vie » quelle que soit la défense.\n  3. La route sud domine dans mes défenses réparties (elle a moins de tours). L'évolution risque d'apprendre « toujours le sud » plutôt que de s'adapter aux types de tours : c'est un défaut de mes défenses préparées, pas seulement du jeu.\n  4. Cible mobile en mode jeu : si le joueur change de tours à chaque vague, la fitness d'un même génome change. C'est voulu (le jeu doit s'adapter), mais ça rendra les courbes de fitness bruitées ; l'entraînement accéléré, avec une défense fixe, sert à mesurer l'algorithme sans ce bruit.\n  5. Le budget fixe (somme des gènes = 1) empêche le « tout au maximum » et force des compromis : c'est la contrainte qui rend l'adaptation intéressante.",
+    "lienDonneesOuUnivers": "Les données sont créées par l'univers : le jeu tourne (avec ou sans joueur) et écrit 2 fichiers CSV par partie.\n\nhttps://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/tree/main/SiegeEvolutif (projet Unity) · Mesures de l'étape 2 : resultats/ (https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/tree/main/resultats)\n\nPour produire des données sans ouvrir l'éditeur (version Linux compilée) :\n\n./SiegeEvolutif.x86_64 -batchmode -nographics -entrainement -graine 7 -generations 30 -defense arbaletes -vitesse 50\npython3 analyse/pression_selection.py SiegeEvolutif/Build/Linux/Resultats",
+    "annotationsFeatures": "Pas d'annotations (pas d'apprentissage supervisé). Chaque attaquant mesure sa vague, et la fitness est calculée à partir de ces mesures :\n\nMesure | Description\ndistance, progression | Cases parcourues, et part de sa route (0 à 1)\natteint_base | 1 s'il atteint la base\ndegats_base | Vie restante à l'arrivée (= dégâts à la base)\ntemps_survie | Secondes de jeu entre l'apparition et la fin\ndegats_arbalete, degats_canon, degats_givre | Dégâts reçus de chaque type de tour, après armure : montre quelle tour tue quel profil\ntemps_ralenti | Secondes passées ralenti\nfitness | progression + 1 (s'il atteint la base) + 0,5 × degats_base / 200 (de 0 à 2,5)\n\nParamètres physiques de l'univers (dans les fichiers .asset) :\n\nTour | Coût | Portée | Cadence | Dégâts | Spécial\nArbalète | 50 | 2,5 cases | 2,5 tirs/s | 8 | une cible\nCanon | 90 | 2,2 cases | 0,6 tir/s | 30 | zone de 1 case, perce 70 % de l'armure\nGivre | 70 | 2,0 cases | 1 impulsion/s | 2 | touche tout à portée, ralentit de 65 % pendant 2 s\n\nExemple de mesure (une ligne de attaquants_*.csv, défense « mixte ») :\n\ngeneration,id,g_vie,g_vitesse,g_armure,g_resistance,route,vie,vitesse,armure,resistance,distance,progression,atteint_base,degats_base,temps_survie,degats_arbalete,degats_canon,degats_givre,temps_ralenti,fitness\n1,0,0.2236,0.308,0.3171,0.1513,1,75.7741,1.924,3.1709,0.1059,23.0385,1,1,30.2641,15.48,13.9545,30.062,1.4934,6.04,2.0757\n1,2,0.4003,0.4704,0.0069,0.1224,2,104.0415,2.4112,0.0692,0.0857,20.8813,0.6736,0,0,8.68,47.0685,56.9731,0,0,0.6736\n\nLecture : l'attaquant 0 a réparti son budget assez également (armure 3,2 points), a pris la route du centre et l'a parcourue au complet (23 cases) en 15,5 s, dont 6 s ralenti. Il a reçu 14 dégâts d'arbalète, 30 de canon et 1,5 de givre, et il est arrivé avec 30,3 points de vie : fitness = 1 + 1 + 0,5 × 30,3 / 200 = 2,076. L'attaquant 2 avait plus de vie (104) mais presque pas d'armure : il a pris 47 dégâts d'arbalète et 57 de canon et il est mort aux deux tiers de la route sud : fitness 0,674.",
+    "transformationsUnivers": "Interactions de l'univers\n\nInteraction | Traitement | Éléments de librairie\nL'attaquant suit sa route | Déplacement point par point vers la liste des coins de sa route ; la distance parcourue est cumulée à chaque pas | Vector2.MoveTowards, Rigidbody2D.MovePosition (corps Kinematic), FixedUpdate\nUne tour détecte les attaquants à portée | Requête de zone circulaire dans la physique 2D, puis choix de la cible la plus avancée sur sa route | Physics2D.OverlapCircle avec ContactFilter2D.noFilter et un tableau réutilisé (version sans allocation de OverlapCircleAll), CircleCollider2D sur l'attaquant\nLe canon touche une zone | 2e requête circulaire (rayon 1 case) autour du point d'impact | Physics2D.OverlapCircle\nDégâts et armure | dégâts = max(15 % × brut, brut − armure × (1 − percement)) | Mathf.Max\nRalentissement et résistance | ralenti = 0,65 × (1 − résistance) pendant 2 s ; le plus fort ralentissement en cours s'applique | Mathf.Min, Time.time\nArrivée à la base | L'attaquant atteint le dernier point de sa route : la base perd sa vie restante | Test sur l'indice du point de passage (plus fiable qu'un OnTriggerEnter2D quand le temps est accéléré)\nConstruction | La case visée doit être sur la carte, hors route, libre, et le joueur doit avoir l'or | Camera.ScreenToWorldPoint, HashSet<Vector2Int> des cases de route, Dictionary<Vector2Int, Tour>\n\nfitness | progression + 1 (s'il atteint la base) + 0,5 × degats_base / 200 (de 0 à 2,5)\n\nParamètres physiques de l'univers (dans les fichiers .asset) :\n\nTour | Coût | Portée | Cadence | Dégâts | Spécial\nArbalète | 50 | 2,5 cases | 2,5 tirs/s | 8 | une cible\nCanon | 90 | 2,2 cases | 0,6 tir/s | 30 | zone de 1 case, perce 70 % de l'armure",
+    "formatInformatiqueStructure": "Structure | Type | Rôle\nGenome | classe C# [Serializable] : float[4] budget, int route, float fitness | Le génome d'un attaquant\nCaracteristiques | struct : vie, vitesse, armure, résistance | Le génome converti en valeurs de jeu\nResultatAttaquant | classe : génome + caractéristiques + mesures | Une ligne du CSV\nPopulation | List<Genome> (20) | Une génération\nRoutes | Vector2[][] (3 routes × leurs coins), float[] longueurs | Points de passage\nCases | HashSet<Vector2Int> (route), Dictionary<Vector2Int, Tour> (tours) | Carte en grille 24 × 14 (Tilemap)\nRéglages | ScriptableObject → fichiers .asset (YAML Unity) : Attaquant.asset, TourArbalete.asset, TourCanon.asset, TourGivre.asset | Équilibrer sans toucher au code\nDéfenses préparées | Defenses.Placement[] (type de tour + case) | 5 défenses pour l'entraînement\nRésultats | 2 fichiers CSV par partie (séparateur ,, point décimal, CultureInfo.InvariantCulture) : attaquants_*.csv (21 colonnes, 1 ligne par attaquant) et generations_*.csv (16 colonnes, 1 ligne par vague) | Données pour les graphiques et la fiche Test\nCouleurs | Color RGBA (0 à 1) ; gène dominant → rouge / vert / gris / bleu | Visualisation\n\nExemple : un génome dans la structure, puis converti :\n\nvar g = new Genome { budget = new[] { 0.10f, 0.55f, 0.05f, 0.30f }, route = 2 };\nCaracteristiques c = reglages.Convertir(g);\n// c.vie = 40 + 160 × 0,10 = 56 ; c.vitesse = 1 + 3 × 0,55 = 2,65 cases/s\n// c.armure = 10 × 0,05 = 0,5 point ; c.resistance = 0,7 × 0,30 = 0,21\n// → un coureur fragile, un peu résistant au givre, qui prend la route sud.",
+    "formatMathematiqueMatrices": "- Génome : vecteur g ∈ ℝ⁴, gᵢ ≥ 0, Σ gᵢ = 1 (un point du simplexe), plus route ∈ {0, 1, 2}. La normalisation gᵢ ← gᵢ / Σ g est faite après chaque tirage (et, à l'étape 3, après chaque croisement et mutation).\n- Conversion (transformation affine par gène) : vie = 40 + 160 g₁, vitesse = 1 + 3 g₂ (cases/s), armure = 10 g₃ (points), résistance = 0,7 g₄.\n- Population : matrice 20 × 4 de gènes réels + vecteur 20 de routes, par génération.\n- Mesures : matrice 20 × 21 par génération (attaquants_*.csv) ; un entraînement de 200 générations = 4 000 lignes. Résumé : 1 × 16 par génération (generations_*.csv).\n- Fitness : f ∈ [0 ; 2,5].\n- Librairies : System.Linq (Max, Average, OrderByDescending) pour les statistiques ; System.IO (File.AppendAllText) pour le CSV ; Python standard (csv, statistics) pour l'analyse. Pas de reshape : les données sont déjà en tableau.\n\nExemple (une ligne de generations_*.csv) :\n\ngeneration,fitness_max,fitness_moyenne,fitness_min,taux_arrivee,degats_base_total,moy_g_vie,moy_g_vitesse,moy_g_armure,moy_g_resistance,part_route0,part_route1,part_route2,nb_arbaletes,nb_canons,nb_givres\n1,2.154,1.2294,0.4275,0.45,318.6883,0.2003,0.2402,0.2983,0.2611,0.3,0.35,0.35,3,3,2",
+    "augmentationsCode": "Ne s'applique pas : il n'y a pas d'images ni d'exemples à multiplier. Le rôle équivalent sera joué par la mutation (étape 3), et la quantité de données se règle par le nombre de générations (l'entraînement accéléré à ×50 fait une génération en environ 1 seconde sans affichage).\n\nVariations aléatoires de l'univers à chaque vague (seules sources de hasard en plus du génome) :\n\n// GestionnaireDeVagues.cs : ordre d'apparition mélangé (Fisher-Yates) et intervalle variable\nint j = Random.Range(0, i + 1); (ordre[i], ordre[j]) = (ordre[j], ordre[i]);\nfloat prochain = Time.time + intervalleApparition + Random.Range(0f, variationIntervalle);\n// Tour.cs : dégâts de chaque tir ± 10 %\na.RecevoirDegats(Reglages.degats * Random.Range(1f - v, 1f + v), Reglages);\n\nPour éviter d'apprendre un seul parcours par cœur : 3 routes de longueurs différentes, 5 défenses préparées (option -defense), et en mode jeu le joueur change ses tours d'une vague à l'autre.",
+    "lienCodeScripts": "https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/tree/main · Code du jeu : SiegeEvolutif/Assets/Scripts/ (https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/tree/main/SiegeEvolutif/Assets/Scripts) · Analyse : https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/blob/main/analyse/pression_selection.py · Mesures : resultats/ (https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/tree/main/resultats)"
+  }
+}

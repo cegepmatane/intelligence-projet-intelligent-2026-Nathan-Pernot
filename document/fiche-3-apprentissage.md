@@ -50,7 +50,7 @@ Exemple de champions après 200 générations (graine 7) :
 
 | Défense | Génome champion (vie / vitesse / armure / résistance) | Route | Fitness |
 |---|---|---|---|
-| arbalètes | 1.00 / 0.00 / 0.00 / 0.00 | Sud | 2.50 (aucun coup reçu) |
+| arbalètes | 1.00 / 0.00 / 0.00 / 0.00 | Sud | 2.50 (aucun coup reçu : les tours visaient ceux de devant) |
 | canons | 0.94 / 0.06 / 0.00 / 0.00 | Sud | 2.40 |
 | mixte | 0.94 / 0.00 / 0.06 / 0.00 | Centre | 2.42 |
 | centre | 0.59 / 0.38 / 0.00 / 0.03 | Sud | 2.32 |
@@ -77,7 +77,7 @@ fitness = progression + 1 × (atteint la base ? 1 : 0) + 0,5 × degatsBase / 200
 - La progression est **bornée à 1** (`Mathf.Clamp01`). Les dégâts reçus ne peuvent pas dépasser la vie restante.
 - En entraînement, la base est invincible. Chaque vague est donc jugée contre la même défense, et pas contre une base déjà presque détruite.
 
-Limite connue, observée dans les résultats : l'AG **exploite les trous de la défense**. Contre « arbalètes », il a trouvé que la route Sud n'était couverte par aucune tour. Ce n'est pas un bug de physique, mais une faiblesse des défenses préparées, à corriger à l'étape 4.
+Limite connue, observée dans les résultats : l'AG **exploite les faiblesses de la défense**. Une tour ne vise qu'un attaquant à la fois (celui qui est le plus avancé). Quand presque toute la vague prend la même route, les 2 tours de cette route sont débordées : chaque attaquant reçoit environ 30 dégâts sur 200, et certains aucun. Ce n'est pas un bug de physique, mais des défenses préparées trop faibles, à corriger à l'étape 4.
 
 ## 4. ALGORITHME
 
@@ -291,7 +291,7 @@ python3 analyse/courbes_apprentissage.py resultats/etape3-ag images/etape3
 
 - **Convergence vers « tout en vie »** : contre 4 défenses sur 5, la population finit à environ 97 % de vie. Deux causes :
   1. le terme 0,5 × dégâts à la base récompense directement la vie ;
-  2. les défenses préparées (8 tours) sont trop faibles sur certaines routes. Contre « arbalètes », le champion prend la route Sud sans recevoir un seul coup.
+  2. les défenses préparées (8 tours, 2 ou 3 par route) sont trop faibles. Contre « arbalètes », toute la vague passe par le Sud et déborde les 2 tours de cette route : le champion ne reçoit aucun coup.
 - L'armure et la résistance ne sont presque jamais choisies. Il faut des défenses qui couvrent les 3 routes et des tours plus fortes pour qu'elles deviennent utiles.
 - La **diversité** s'effondre : avec P = 20 et un tournoi k = 3, la population se ressemble après 20 générations. À tester : plus de mutation, P = 40, ou un tournoi k = 2.
 - La fitness de chaque génome n'est mesurée qu'**une seule fois**, mais une vague contient du hasard (± 10 % de dégâts, ordre d'apparition). Un élite peut avoir eu de la chance.

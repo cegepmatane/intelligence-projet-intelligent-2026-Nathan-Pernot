@@ -25,15 +25,15 @@ Pour un algorithme génétique, les « données » sont les composants de l'univ
 
 | Type de banque | Nom source (et auteur) | Licence | URL(s) |
 |---|---|---|---|
-| ENGIN | **Unity 6.3 LTS** (6000.3.27f1), moteur et éditeur (Unity Technologies) | Unity Personal (gratuit sous un seuil de revenus) | https://unity.com/releases/editor/archive |
-| ENGIN | **Physics2D d'Unity**, basée sur **Box2D** (Erin Catto) : colliders, requêtes de zone | Box2D : MIT | https://docs.unity3d.com/Manual/2d-physics/2d-physics.html · https://github.com/erincatto/box2d |
-| ENGIN | **Tilemap d'Unity** (module `com.unity.modules.tilemap`) : la grille de la carte | Inclus dans Unity | https://docs.unity3d.com/Manual/tilemaps/tilemaps-landing.html |
-| ENGIN | **Unity ML-Agents** (Unity Technologies) : apprentissage par renforcement dans Unity. Pas utilisé (je fais un algorithme génétique à la main), mais c'est l'autre voie pour le défenseur automatique. | Apache 2.0 | https://github.com/Unity-Technologies/ml-agents |
+| LIBRAIRIE GRAPHIQUE / MOTEUR PHYSIQUE | **Unity 6.3 LTS** (6000.3.27f1), moteur et éditeur (Unity Technologies) | Unity Personal (gratuit sous un seuil de revenus) | https://unity.com/releases/editor/archive |
+| LIBRAIRIE GRAPHIQUE / MOTEUR PHYSIQUE | **Physics2D d'Unity**, basée sur **Box2D** (Erin Catto) : colliders, requêtes de zone | Box2D : MIT | https://docs.unity3d.com/Manual/2d-physics/2d-physics.html · https://github.com/erincatto/box2d |
+| LIBRAIRIE GRAPHIQUE / MOTEUR PHYSIQUE | **Tilemap d'Unity** (module `com.unity.modules.tilemap`) : la grille de la carte | Inclus dans Unity | https://docs.unity3d.com/Manual/tilemaps/tilemaps-landing.html |
+| LIBRAIRIE GRAPHIQUE / MOTEUR PHYSIQUE | **Unity ML-Agents** (Unity Technologies) : apprentissage par renforcement dans Unity. Pas utilisé (je fais un algorithme génétique à la main), mais c'est l'autre voie pour le défenseur automatique. | Apache 2.0 | https://github.com/Unity-Technologies/ml-agents |
 | WEB | **GeneticSharp** (Diego Giacomelli) : librairie C# d'algorithmes génétiques, compatible Unity. Pas utilisée : l'énoncé me fait coder l'algorithme moi-même ; elle sert à vérifier mes opérateurs. | MIT | https://github.com/giacomelli/GeneticSharp |
 | WEB | **SharpNEAT** (Colin Green) : neuroévolution en C#, utilisée par le projet NEAT ci-dessus | MIT | https://github.com/colgreen/sharpneat |
-| JEU | **evotd** (jsnell) : tower defense JavaScript avec une IA évolutive (le code de l'univers est lisible) | MIT | https://github.com/jsnell/evotd |
-| JEU | **genetic-zombie** (psosnicki) : simulation Unity / C#, des agents qui évoluent pour trouver un chemin | MIT | https://github.com/psosnicki/genetic-zombie |
-| BDD (images) | **Tower Defense (top-down)** (Kenney) : 300 fichiers d'images 2D (tuiles de terrain, tours, unités). Pour l'apparence à la fin de la session. | CC0 (domaine public) | https://kenney.nl/assets/tower-defense-top-down |
+| UNIVERS / JEU EXISTANT | **evotd** (jsnell) : tower defense JavaScript avec une IA évolutive (le code de l'univers est lisible) | MIT | https://github.com/jsnell/evotd |
+| UNIVERS / JEU EXISTANT | **genetic-zombie** (psosnicki) : simulation Unity / C#, des agents qui évoluent pour trouver un chemin | MIT | https://github.com/psosnicki/genetic-zombie |
+| ASSETS / GÉNÉRATEUR PROCÉDURAL | **Tower Defense (top-down)** (Kenney) : 300 fichiers d'images 2D (tuiles de terrain, tours, unités). Pour l'apparence à la fin de la session. | CC0 (domaine public) | https://kenney.nl/assets/tower-defense-top-down |
 
 **Choix** : l'univers est fait **de zéro** avec seulement Unity (moteur, Physics2D, Tilemap). Les images sont générées par code (un carré et un disque blancs, teintés) : à cette étape, je priorise ce qui compte pour l'évolution. Le pack Kenney (CC0) pourra remplacer les formes à la fin sans changer le code de l'évolution.
 
@@ -93,7 +93,7 @@ Ce que ça montre :
 
 Les données sont **créées** par l'univers : le jeu tourne (avec ou sans joueur) et écrit 2 fichiers CSV par partie.
 
-**LIEN DONNÉES ou UNIVERS** : 🔴 LIEN GITHUB (dossier `SiegeEvolutif/`, projet Unity) · Mesures de l'étape 2 : dossier `resultats/`
+**LIEN DONNÉES ou UNIVERS** : [https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/tree/main/SiegeEvolutif](https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/tree/main/SiegeEvolutif) (projet Unity) · Mesures de l'étape 2 : [resultats/](https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/tree/main/resultats)
 
 Pour produire des données sans ouvrir l'éditeur (version Linux compilée) :
 
@@ -211,4 +211,4 @@ Ne s'applique pas : il n'y a pas d'images ni d'exemples à multiplier. Le rôle 
 - [x] Panneau « meilleur attaquant », gènes moyens, petit graphique de fitness
 - [ ] Étape 3 : `Evolution` (tournoi, croisement, mutation) à brancher sur `GestionnaireDeVagues.ProchainePopulation` (aujourd'hui : population au hasard)
 
-**LIEN CODE & SCRIPTS** : 🔴 LIEN GITHUB · Code du jeu : `SiegeEvolutif/Assets/Scripts/` · Analyse : `analyse/pression_selection.py` · Mesures : `resultats/`
+**LIEN CODE & SCRIPTS** : [https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/tree/main](https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/tree/main) · Code du jeu : [SiegeEvolutif/Assets/Scripts/](https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/tree/main/SiegeEvolutif/Assets/Scripts) · Analyse : [analyse/pression_selection.py](https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/blob/main/analyse/pression_selection.py) · Mesures : [resultats/](https://github.com/cegepmatane/intelligence-projet-intelligent-2026-Nathan-Pernot/tree/main/resultats)
