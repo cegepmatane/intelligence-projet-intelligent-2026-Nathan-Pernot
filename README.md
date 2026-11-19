@@ -12,7 +12,7 @@ Tower defense 2D fait de zéro dans Unity en C#. Chaque vague d'attaquants est u
 - [x] **10 projets inspirants** (1 point) : [10-projets-inspirants.md](10-projets-inspirants.md)
 - [x] **Fiche 0 - 3 fiches Projet Inspirant** (3 points) : [fiche-0-projets-inspirants.md](document/fiche-0-projets-inspirants.md) · [PDF](document/fiche-0-projets-inspirants.pdf) · import pour la page web : [fiche-0-projets-inspirants.json](fiches/fiche-0-projets-inspirants.json)
   - Courtes : Evo-Strike, Smooth Jazz Tower Defence · Longue : A NEAT Approach to Wave Generation
-- [x] **Fiche 1 - Formulation de projet** (6 points) : [fiche-1-formulation-mon-projet.md](document/fiche-1-formulation-mon-projet.md) · import pour la page web : [fiche-1-formulation-mon-projet.json](fiches/fiche-1-formulation-mon-projet.json)
+- [x] **Fiche 1 - Formulation de projet** (6 points) : [fiche-1-formulation-mon-projet.md](document/fiche-1-formulation-mon-projet.md) · [PDF](document/fiche-1-formulation-mon-projet.pdf) · import pour la page web : [fiche-1-formulation-mon-projet.json](fiches/fiche-1-formulation-mon-projet.json)
 
 ## 📦 Étape 2 : Données (10 %)
 
