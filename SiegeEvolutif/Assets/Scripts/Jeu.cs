@@ -14,7 +14,9 @@ using UnityEngine.SceneManagement;
 ///             -champion 0.6,0.4,0,0,2 = rejoue ce génome sans évolution ;
 ///             -degatsTours 1.5 = tours plus fortes (robustesse) ;
 ///             -population 40 -mutation 0.3 = réglages de l'algorithme génétique ;
-///             -capture image.png -captureGeneration 150 -captureApres 8
+///             -capture image.png -captureGeneration 150 -captureApres 8 ;
+///             -changerDefense 8 centre = passe à la défense « centre » après la génération 8
+///             (rejoue la démo en classe, où on appuie sur P entre deux vagues)
 /// </summary>
 public class Jeu : MonoBehaviour
 {
@@ -46,6 +48,9 @@ public class Jeu : MonoBehaviour
     public float multiplicateurDegats = 1f;
     [Tooltip("Taille de la population (option -population)")]
     public int taillePopulation = 20;
+    [Tooltip("Après cette génération, passe à defenseApres (0 = jamais, option -changerDefense)")]
+    public int changerApres = 0;
+    public string defenseApres = "centre";
 
     [Header("Algorithme génétique")]
     public Evolution evolution = new Evolution();
@@ -109,7 +114,8 @@ public class Jeu : MonoBehaviour
                   string.Format(CultureInfo.InvariantCulture, "-degats{0:0.##}", multiplicateurDegats)) +
               (taillePopulation == 20 ? "" : $"-p{taillePopulation}") +
               (Mathf.Approximately(evolution.tauxMutation, 0.15f) ? "" :
-                  string.Format(CultureInfo.InvariantCulture, "-m{0:0.##}", evolution.tauxMutation))
+                  string.Format(CultureInfo.InvariantCulture, "-m{0:0.##}", evolution.tauxMutation)) +
+              (changerApres > 0 ? $"-puis{changerApres}{defenseApres}" : "")
             : "jeu";
         journal = new JournalCsv(prefixe, graine);
 
@@ -159,6 +165,10 @@ public class Jeu : MonoBehaviour
                 case "-graine": int.TryParse(suivant, out graine); break;
                 case "-generations": int.TryParse(suivant, out generationsMax); break;
                 case "-defense": if (suivant != null) defense = suivant; break;
+                case "-changerDefense":
+                    int.TryParse(suivant, out changerApres);
+                    if (i + 2 < a.Length) defenseApres = a[i + 2];
+                    break;
                 case "-capture": captureFichier = suivant; break;
                 case "-captureGeneration": int.TryParse(suivant, out captureGeneration); break;
                 case "-captureApres":
@@ -184,7 +194,11 @@ public class Jeu : MonoBehaviour
         if (mode == Mode.Entrainement)
         {
             if (vagues.Generation >= generationsMax) Quitter();
-            else vagues.LancerVague();
+            else
+            {
+                if (vagues.Generation == changerApres) ChargerDefense(defenseApres);
+                vagues.LancerVague();
+            }
         }
         else if (vaguesAuto && !baseJoueur.Detruite) vagues.LancerVague();
     }

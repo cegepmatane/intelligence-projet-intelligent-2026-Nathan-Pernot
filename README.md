@@ -57,7 +57,10 @@ python3 analyse/courbes_apprentissage.py SiegeEvolutif/Build/Linux/Resultats ima
 - [x] **Sensibilité** : défense « forte » (passages obligés), 3 graines × 200 générations. Fitness moyenne de 0,31 à 0,84 (hasard : 0,38), taux d'arrivée de 0 % à 14 %
 - [x] **Robustesse** du génome champion (`-champion`) : nouvelle graine, tours × 1,25 (`-degatsTours`), 6 défenses ; matrice situation / résultat
 - [x] **Pièges** : convergence vers « tout en vie », plateau dû à la fitness bruitée (essais `-population 40`, `-mutation 0.3`), surapprentissage à la défense d'entraînement, sécurité du nombre
-- [ ] Démo en classe
+- [ ] Démo en classe : graine 15, retenue parmi 40 graines. 8 vagues contre les arbalètes, puis la défense « centre » (`-changerDefense`). Arrivée à la base : 95 %, puis 10 % au changement, puis 90 % à la vague 13 par le Sud.
+  ```bash
+  SiegeEvolutif/Build/Linux/SiegeEvolutif.x86_64 -entrainement -graine 15 -defense arbaletes -changerDefense 8 centre -generations 20 -vitesse 4
+  ```
 
 ![Fitness sur « forte » et robustesse du champion](images/etape4-mesures.png)
 
